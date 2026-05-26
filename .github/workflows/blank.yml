@@ -4,6 +4,44 @@ on:
   workflow_dispatch:
 
 jobs:
+  fio:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt install -y fio
+          
+          # Create test directory
+          mkdir -p fio_test
+          cd fio_test
+          
+          # Sequential Read Test
+          echo "Running sequential read test..."
+          fio --name=seq_read --ioengine=libaio --iodepth=32 --rw=read --bs=1M --direct=1 \
+              --size=2G --numjobs=1 --runtime=30 --group_reporting \
+              --output-format=json --output=seq_read.json
+          
+          # Sequential Write Test  
+          echo "Running sequential write test..."
+            fio --name=seq_write --ioengine=libaio --iodepth=32 --rw=write --bs=1M --direct=1 \
+                --size=2G --numjobs=1 --runtime=30 --group_reporting \
+                --output-format=json --output=seq_write.json
+          
+          # Random Read Test
+          echo "Running random read test..."
+          fio --name=rand_read --ioengine=libaio --iodepth=32 --rw=randread --bs=4K --direct=1 \
+              --size=2G --numjobs=1 --runtime=30 --group_reporting \
+              --output-format=json --output=rand_read.json
+          
+          # Random Write Test
+          echo "Running random write test..."
+          fio --name=rand_write --ioengine=libaio --iodepth=32 --rw=randwrite --bs=4K --direct=1 \
+              --size=2G --numjobs=1 --runtime=30 --group_reporting \
+              --output-format=json --output=rand_write.json
+
+
+
+
+      
   build:
     runs-on: ubuntu-latest
 
