@@ -17,26 +17,22 @@ jobs:
           # Sequential Read Test
           echo "Running sequential read test..."
           fio --name=seq_read --ioengine=libaio --iodepth=32 --rw=read --bs=1M --direct=1 \
-              --size=2G --numjobs=1 --runtime=30 --group_reporting \
-              --output-format=json --output=seq_read.json
+              --size=2G --numjobs=1 --runtime=30
           
           # Sequential Write Test  
           echo "Running sequential write test..."
             fio --name=seq_write --ioengine=libaio --iodepth=32 --rw=write --bs=1M --direct=1 \
-                --size=2G --numjobs=1 --runtime=30 --group_reporting \
-                --output-format=json --output=seq_write.json
+                --size=2G --numjobs=1 --runtime=30
           
           # Random Read Test
           echo "Running random read test..."
           fio --name=rand_read --ioengine=libaio --iodepth=32 --rw=randread --bs=4K --direct=1 \
-              --size=2G --numjobs=1 --runtime=30 --group_reporting \
-              --output-format=json --output=rand_read.json
+              --size=2G --numjobs=1 --runtime=30
           
           # Random Write Test
           echo "Running random write test..."
           fio --name=rand_write --ioengine=libaio --iodepth=32 --rw=randwrite --bs=4K --direct=1 \
-              --size=2G --numjobs=1 --runtime=30 --group_reporting \
-              --output-format=json --output=rand_write.json
+              --size=2G --numjobs=1 --runtime=30
 
 
 
